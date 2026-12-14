@@ -1,4 +1,4 @@
-package com.example.horario
+package com.example.horario.domain.model
 
 import java.util.UUID
 

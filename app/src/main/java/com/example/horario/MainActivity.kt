@@ -5,22 +5,20 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.material3.MaterialTheme
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.horario.di.AppContainer
+import com.example.horario.presentation.screens.AppAgendaPrincipal
+import com.example.horario.presentation.viewmodels.AgendaViewModel
 
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // 1. Preparamos el repositorio y la fábrica (Dependency Injection manual)
-        val repository = AgendaRepository(applicationContext)
-        val factory = AgendaViewModelFactory(repository)
+        val appContainer = AppContainer(applicationContext)
 
         setContent {
             MaterialTheme {
-                // 2. Usamos la fábrica para obtener nuestro cerebro
-                val viewModel: AgendaViewModel = viewModel(factory = factory)
-
-                // 3. Lanzamos la Interfaz de Usuario
+                val viewModel: AgendaViewModel = viewModel(factory = appContainer.agendaViewModelFactory)
                 AppAgendaPrincipal(viewModel)
             }
         }
